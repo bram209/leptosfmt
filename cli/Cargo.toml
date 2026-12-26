@@ -18,3 +18,9 @@ toml = "0.7.4"
 similar = "2.2.1"
 console = "0.15.7"
 ignore = "0.4.34"
+
+# musl's allocator shares one lock between all threads, so rayon workers spend their time waiting
+# for it. mimalloc gives each thread its own heap. `no_thp`: on a machine with fragmented memory,
+# the kernel can take longer to find huge pages than leptosfmt takes to run.
+[target.'cfg(target_env = "musl")'.dependencies]
+mimalloc = { version = "0.1.51", features = ["no_thp"] }
