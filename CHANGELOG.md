@@ -12,6 +12,10 @@ All notable changes to this project will be documented in this file.
 
 - Respect .gitignore when expanding directories and globs ([#195](https://github.com/bram209/leptosfmt/issues/195))
 
+### Performance
+
+- Use mimalloc on musl targets to avoid allocator lock contention ([#191](https://github.com/bram209/leptosfmt/issues/191))
+
 ## [0.1.34] - 2026-11-18
 
 ### Bug Fixes
