@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file.
 
-## [unreleased]
+## [0.1.35] - 2026-12-28
 
 ### Bug Fixes
 
