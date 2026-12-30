@@ -711,6 +711,24 @@ mod tests {
     }
 
     #[test]
+    fn with_quoted_text_followed_by_unquoted_text() {
+        let source = indoc! { r#"
+            fn main() {
+                view! {
+                    <span class="ms-3">"lorem ipsum" some text here</span>
+                }
+            }
+        "#};
+
+        let result = format_file_source(source, &Default::default()).unwrap();
+        insta::assert_snapshot!(result, @r#"
+        fn main() {
+            view! { <span class="ms-3">"lorem ipsum" some text here</span> }
+        }
+        "#);
+    }
+
+    #[test]
     fn indent_with_tabs() {
         let source = indoc! {"
         fn main() {

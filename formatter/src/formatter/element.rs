@@ -115,7 +115,7 @@ impl Formatter<'_> {
                 let consecutive =
                     curr_end.line == next_start.line && next_start.column == curr_end.column;
 
-                if !matches!(next_child, Node::RawText(_)) && !consecutive {
+                if !consecutive {
                     self.printer.space()
                 } else {
                     self.printer.zerobreak()
@@ -362,7 +362,12 @@ mod tests {
         </div>
         "###);
     }
-    // view! { <p>Something: {something} .</p> }
+
+    #[test]
+    fn child_element_block_then_unquoted_text_with_space() {
+        let formatted = format_element_from_string! { "<p>Something: {something} .</p>" };
+        insta::assert_snapshot!(formatted, @"<p>Something: {something} .</p>");
+    }
 
     #[test]
     fn html_unquoted_text() {
